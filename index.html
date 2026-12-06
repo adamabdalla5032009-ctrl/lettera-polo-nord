@@ -327,7 +327,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
           <button type="button" class="btn btn-ghost" id="btnVariant">🔄 Altra versione del testo</button>
           <button type="button" class="btn btn-red" id="btnDownload">⬇️ Scarica PDF senza scritte</button>
         </div>
-        <p class="lock-note">L'anteprima è gratis. Per scaricare i PDF puliti: <b>9,90€</b>, lettera + diploma.</p>
+        <p class="lock-note">L'anteprima è gratis. Per i PDF senza scritte: <b>9,90€</b> lettera + diploma · <a href="#" data-open-pay>acquista su WhatsApp</a></p>
       </div>
     </div>
   </div>
@@ -346,7 +346,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
         <li>Per tutti i bambini di casa, quante volte vuoi</li>
         <li>Puoi cambiare la versione del testo quando vuoi</li>
       </ul>
-      <button type="button" class="btn btn-red" data-open-pay>Acquista e ricevi il codice</button>
+      <button type="button" class="btn btn-green" data-open-pay><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" style="display:inline-block;flex:0 0 auto"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.1 16 5.1s11 4.8 11 10.7-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg> Acquista su WhatsApp</button>
       <p class="small" style="margin-top:14px">Hai già un codice? <a href="#" data-open-pay>Inseriscilo qui</a></p>
     </div>
   </div>
@@ -369,7 +369,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
   <div class="wrap">
     <h2 class="center">Domande frequenti</h2>
     <div class="faq">
-      <details><summary>Come pago e quando ricevo il codice?</summary><p>Con un bonifico di 9,90€ (meglio istantaneo, arriva in pochi secondi). Poi ci mandi la ricevuta su WhatsApp con il pulsante apposito e ti rispondiamo con il codice, di solito entro un'ora (dalle 9 alle 22).</p></details>
+      <details><summary>Come pago e quando ricevo il codice?</summary><p>Premi «Acquista su WhatsApp»: si apre una chat con noi con il messaggio già scritto. Ti rispondiamo con i dati per il bonifico di 9,90€ (meglio istantaneo, arriva in pochi secondi) e appena vediamo il pagamento ti mandiamo il codice, di solito entro un'ora (dalle 9 alle 22).</p></details>
       <details><summary>Posso fare la lettera per più bambini?</summary><p>Sì. Con un codice crei e scarichi lettere e diplomi per tutti i bambini di casa: cambi il nome e scarichi di nuovo.</p></details>
       <details><summary>La lettera promette il regalo?</summary><p>No. Babbo Natale dice di aver ricevuto il desiderio e di pensarci con tanta cura. Così va bene anche se sotto l'albero arriva una sorpresa diversa.</p></details>
       <details><summary>Come la stampo?</summary><p>Su un foglio A4. Viene benissimo su carta avoriata o cartoncino da 160 g, ma va bene anche la carta normale. Puoi stamparla anche in copisteria. Consiglio: piegala in una busta, aggiungi un po' di brillantini e lasciala sotto l'albero o nella cassetta delle lettere.</p></details>
@@ -394,19 +394,28 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
 <div class="modal" id="payModal" role="dialog" aria-modal="true">
   <div class="box">
     <button class="x" type="button" data-close>×</button>
-    <h2 style="font-size:1.6rem;margin-right:40px">Ricevi il tuo codice</h2>
-    <ol class="steps-mini">
-      <li>Fai un <b>bonifico di 9,90€</b> con questi dati (meglio istantaneo)</li>
-      <li>Mandaci la ricevuta su WhatsApp con il pulsante verde</li>
-      <li>Ricevi il codice, inseriscilo qui sotto e scarica tutto</li>
-    </ol>
+    <h2 style="font-size:1.6rem;margin-right:40px">Acquista lettera + diploma</h2>
     <div class="paybox">
-      <div class="payrow"><span>Importo</span><b>9,90 €</b></div>
-      <div class="payrow"><span>Intestatario</span><b id="pIntest"></b><button class="copy" type="button" data-copy="pIntest">Copia</button></div>
-      <div class="payrow"><span>IBAN</span><b id="pIban"></b><button class="copy" type="button" data-copy="pIban">Copia</button></div>
-      <div class="payrow"><span>Causale</span><b id="pCaus"></b><button class="copy" type="button" data-copy="pCaus">Copia</button></div>
+      <div class="payrow"><span>Prezzo</span><b>9,90 € · pagamento unico</b></div>
+      <div class="small" style="margin:0">Lettera e diploma in PDF senza scritte, per tutti i bambini di casa.</div>
     </div>
-    <a class="btn btn-green" id="btnWa" style="width:100%" target="_blank" rel="noopener">Ho pagato: invia la ricevuta su WhatsApp</a>
+    <ol class="steps-mini">
+      <li>Premi il pulsante verde: si apre <b>WhatsApp</b> con il messaggio già scritto</li>
+      <li>Ti rispondiamo con i dati per il <b>bonifico di 9,90€</b> (meglio istantaneo)</li>
+      <li>Appena arriva il pagamento ricevi il <b>codice</b>: lo inserisci qui sotto e scarichi tutto</li>
+    </ol>
+    <a class="btn btn-green" id="btnBuyWa" style="width:100%;margin-top:16px" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true" style="display:inline-block;flex:0 0 auto"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.9-1.6l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9C5 9.9 9.9 5.1 16 5.1s11 4.8 11 10.7-4.9 10.6-11 10.6zm6-7.9c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2-.2.3-.9 1.1-1.1 1.3-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.7-1.7-1-.9-1.7-2-1.9-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.5c-.3-.7-.6-.6-.8-.6h-.7c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.2 3.3 1.4 3.6c.2.2 2.4 3.7 5.8 5.1 2.9 1.1 3.5.9 4.1.8.6-.1 2-.8 2.3-1.6.3-.8.3-1.5.2-1.6-.1-.1-.3-.2-.6-.3z"/></svg> Acquista su WhatsApp</a>
+    <p class="small" style="text-align:center;margin:8px 0 0">Rispondiamo dalle 9 alle 22, di solito in pochi minuti.</p>
+    <div id="bankBox" style="display:none">
+      <hr class="sep">
+      <p class="small" style="margin:0 0 6px"><b>Preferisci pagare subito?</b> Ecco i dati per il bonifico:</p>
+      <div class="paybox" style="margin-top:0">
+        <div class="payrow"><span>Intestatario</span><b id="pIntest"></b><button class="copy" type="button" data-copy="pIntest">Copia</button></div>
+        <div class="payrow"><span>IBAN</span><b id="pIban"></b><button class="copy" type="button" data-copy="pIban">Copia</button></div>
+        <div class="payrow"><span>Causale</span><b id="pCaus"></b><button class="copy" type="button" data-copy="pCaus">Copia</button></div>
+      </div>
+      <a class="btn btn-ghost" id="btnWa" style="width:100%" target="_blank" rel="noopener">Ho già pagato: invia la ricevuta</a>
+    </div>
     <p class="small" id="pEmailLine" style="text-align:center;margin:10px 0 0"></p>
     <hr class="sep">
     <div class="field"><label for="codeIn">Hai il codice? Inseriscilo qui</label>
@@ -422,9 +431,9 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
 /* ============ CONFIGURAZIONE: modifica solo queste righe ============ */
 const CONFIG = {
   prezzo: "9,90",
-  intestatario: "NOME COGNOME",               // chi riceve il bonifico
-  iban: "IT00 X000 0000 0000 0000 0000 000",  // il tuo IBAN
-  whatsapp: "39XXXXXXXXXX",                   // numero con 39 davanti, senza + né spazi
+  intestatario: "NOME COGNOME",               // facoltativo: se lo lasci così i dati del bonifico non compaiono sul sito
+  iban: "IT00 X000 0000 0000 0000 0000 000",  // facoltativo: li mandi tu su WhatsApp
+  whatsapp: "393801707367",                   // numero con 39 davanti, senza + né spazi
   email: ""                                   // facoltativa, es. letterapolonord@gmail.com
 };
 /* ==================================================================== */
@@ -610,14 +619,24 @@ function wire(){
 
 /* ---------- payment modal ---------- */
 function orderId(){let id=localStorage.getItem("pn_order"); if(!id){id="PN"+Math.floor(1000+Math.random()*9000);localStorage.setItem("pn_order",id);} return id;}
+const isSet=v=>!!v && !/X{4}|NOME COGNOME|IT00 X000/.test(v);
+function waLink(text){return `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;}
 function openPay(){
   const oid=orderId();
-  $("#pIntest").textContent=CONFIG.intestatario;
-  $("#pIban").textContent=CONFIG.iban;
-  $("#pCaus").textContent=`Lettera Polo Nord ${oid}`;
-  const txt=`Ciao! Ho fatto il bonifico di ${CONFIG.prezzo}€ per la Lettera dal Polo Nord (ordine ${oid}). Ti allego la ricevuta 🎄`;
-  $("#btnWa").href=`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(txt)}`;
-  $("#pEmailLine").innerHTML = CONFIG.email? `Oppure scrivi a <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Ordine "+oid)}&body=${encodeURIComponent(txt)}">${CONFIG.email}</a>` : "";
+  const nome=cap(clean(st.nome));
+  const buy=`Ciao! 🎄 Vorrei acquistare la Lettera di Babbo Natale + Diploma (${CONFIG.prezzo}€)${nome?` per ${nome}`:""}. Ordine ${oid}. Mi mandi i dati per il bonifico?`;
+  const b=$("#btnBuyWa");
+  if(isSet(CONFIG.whatsapp)){b.href=waLink(buy);b.style.pointerEvents="";b.style.opacity="";}
+  else{b.removeAttribute("href");b.style.pointerEvents="none";b.style.opacity=".5";}
+  const bank=isSet(CONFIG.iban)&&isSet(CONFIG.intestatario);
+  $("#bankBox").style.display=bank?"block":"none";
+  if(bank){
+    $("#pIntest").textContent=CONFIG.intestatario;
+    $("#pIban").textContent=CONFIG.iban;
+    $("#pCaus").textContent=`Lettera Polo Nord ${oid}`;
+    $("#btnWa").href=waLink(`Ciao! Ho fatto il bonifico di ${CONFIG.prezzo}€ per la Lettera dal Polo Nord (ordine ${oid}). Ti allego la ricevuta 🎄`);
+  }
+  $("#pEmailLine").innerHTML = CONFIG.email? `Oppure scrivi a <a href="mailto:${CONFIG.email}?subject=${encodeURIComponent("Ordine "+oid)}&body=${encodeURIComponent(buy)}">${CONFIG.email}</a>` : "";
   $("#codeMsg").textContent=""; $("#codeMsg").className="msg";
   $("#payModal").classList.add("open");
 }
