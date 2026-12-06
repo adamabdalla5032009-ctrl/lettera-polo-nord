@@ -172,6 +172,10 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
 .help-list summary{padding:13px 0;font-size:.98rem}
 .help-list details p,.help-list details ol,.help-list details ul{margin:0 0 14px;color:var(--muted);font-size:.95rem}
 .help-list details ol,.help-list details ul{padding-left:20px;display:grid;gap:4px}
+.demo{margin:4px 0 16px;text-align:center}
+.demo img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 22px rgba(47,36,24,.14);background:#fff}
+.demo.phone img{max-width:250px;margin:0 auto;border-radius:18px;border:5px solid #2a2a2a}
+.demo figcaption{font-size:.84rem;color:var(--muted);margin-top:8px;font-weight:700}
 .report{background:#fff7f0;border:2px solid #f1d9c4;border-radius:16px;padding:16px;margin-top:16px}
 .report h3{margin:0 0 4px;font-size:1.1rem}
 .report select,.report textarea{width:100%;font:600 1rem Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;margin-top:8px}
@@ -468,7 +472,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
         <li>Scrivi nome, età e città del bambino</li>
         <li>Scegli 1 o 2 cose belle che ha fatto (o scrivile tu) e il regalo che desidera</li>
         <li>Guarda l'anteprima: con «Altra versione del testo» cambi le frasi</li>
-      </ol></details>
+      </ol><figure class="demo"><img data-src="guida-crea.gif" width="600" height="406" alt="Video dimostrativo: si scrive il nome Giulia, la città e il regalo, e la lettera di Babbo Natale si aggiorna subito"><figcaption>▶ Così si crea la lettera: si aggiorna mentre scrivi</figcaption></figure></details>
       <details><summary>2. Come acquisto</summary><ol>
         <li>Premi <b>«Acquista su WhatsApp»</b>: si apre la chat con il messaggio già scritto</li>
         <li>Ti rispondiamo con i dati per il <b>bonifico di 9,90€</b> (meglio istantaneo)</li>
@@ -478,7 +482,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
         <li>Premi <b>«Scarica PDF senza scritte»</b> (o <a href="#" data-open-pay>inseriscilo qui</a>)</li>
         <li>Scrivi il codice (es. PN-AB12-CD34) e premi <b>Attiva</b></li>
         <li>Premi di nuovo «Scarica PDF senza scritte»: arrivano lettera e diploma</li>
-      </ol><p>Il codice vale per tutti i tuoi bambini: cambi il nome e scarichi di nuovo. Su un altro telefono basta reinserirlo.</p></details>
+      </ol><figure class="demo phone"><img data-src="guida-codice.gif" width="390" height="760" alt="Video dimostrativo: si preme Scarica PDF, si inserisce il codice, si preme Attiva e si scaricano i PDF"><figcaption>▶ Inserisci il codice e scarica (il codice nel video è solo un esempio)</figcaption></figure><p>Il codice vale per tutti i tuoi bambini: cambi il nome e scarichi di nuovo. Su un altro telefono basta reinserirlo.</p></details>
       <details><summary>4. Dove trovo i PDF</summary><ul>
         <li><b>Android:</b> app «File» o «Download»</li>
         <li><b>iPhone:</b> app «File» › Download (o l'icona ⬇️ di Safari)</li>
@@ -748,10 +752,13 @@ function openHelp(section,type){
   closeAll();
   if(type) $("#repType").value=type;
   updateReport();
+  loadDemos();
   $("#helpModal").classList.add("open");
   const box=$("#helpModal .box");
   if(section==="report") setTimeout(()=>{box.scrollTop=box.scrollHeight;},30); else box.scrollTop=0;
 }
+function loadDemos(){document.querySelectorAll("#helpModal details[open] img[data-src]").forEach(i=>{i.src=i.dataset.src;i.removeAttribute("data-src");});}
+document.querySelectorAll("#helpModal details").forEach(d=>d.addEventListener("toggle",loadDemos));
 $("#repType").addEventListener("change",updateReport);
 $("#repText").addEventListener("input",updateReport);
 
