@@ -162,6 +162,29 @@ footer .wrap{display:grid;gap:10px}
 .small{font-size:.84rem;color:var(--muted)}
 hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
 
+/* help */
+.nav-r{display:flex;align-items:center;gap:10px}
+.helpbtn{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;color:var(--green-d);border-radius:999px;padding:8px 14px;font:800 .95rem Nunito,sans-serif;cursor:pointer;text-decoration:none}
+.helpbtn:hover{border-color:var(--green)}
+.helpbtn{white-space:nowrap;flex:0 0 auto}
+@media(max-width:420px){.logo{font-size:1.02rem;gap:8px}.logo .env{width:28px;height:28px}.helpbtn{padding:7px 12px;font-size:.9rem}}
+.help-list details{border-radius:12px;padding:0 16px;margin-bottom:8px;background:var(--cream)}
+.help-list summary{padding:13px 0;font-size:.98rem}
+.help-list details p,.help-list details ol,.help-list details ul{margin:0 0 14px;color:var(--muted);font-size:.95rem}
+.help-list details ol,.help-list details ul{padding-left:20px;display:grid;gap:4px}
+.report{background:#fff7f0;border:2px solid #f1d9c4;border-radius:16px;padding:16px;margin-top:16px}
+.report h3{margin:0 0 4px;font-size:1.1rem}
+.report select,.report textarea{width:100%;font:600 1rem Nunito,sans-serif;color:var(--ink);background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 12px;outline:none;margin-top:8px}
+.report textarea{min-height:80px;resize:vertical}
+.report select:focus,.report textarea:focus{border-color:var(--green)}
+.iab-note{display:none;background:#fff4d6;border:2px solid #f0d58a;color:#5c4510;border-radius:12px;padding:12px 14px;font-size:.93rem;margin-top:12px}
+.iab-note b{color:#3d2d06}
+.help-line{margin-top:8px;font-size:.88rem;color:var(--muted);text-align:center}
+.help-line a{color:var(--green-d);font-weight:700}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+.foot-links a{font-weight:700;text-decoration:none}
+.foot-links a:hover{text-decoration:underline}
+
 /* offscreen renderer */
 #renderHost{position:fixed;left:-30000px;top:0;pointer-events:none}
 
@@ -250,7 +273,10 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
       <svg class="env" viewBox="0 0 48 48"><rect x="4" y="10" width="40" height="28" rx="4" fill="#b3261e"/><path d="M6 13 L24 27 L42 13" fill="none" stroke="#fbf6ec" stroke-width="3" stroke-linejoin="round"/><circle cx="24" cy="29" r="5" fill="#c9a24a"/></svg>
       Lettera dal Polo Nord
     </a>
-    <a class="btn btn-red" href="#crea">Crea la lettera</a>
+    <div class="nav-r">
+      <button type="button" class="helpbtn" data-open-help aria-label="Guida e aiuto">❓ Guida</button>
+      <a class="btn btn-red" href="#crea">Crea la lettera</a>
+    </div>
   </div>
 </header>
 
@@ -328,6 +354,8 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
           <button type="button" class="btn btn-red" id="btnDownload">⬇️ Scarica PDF senza scritte</button>
         </div>
         <p class="lock-note">L'anteprima è gratis. Per i PDF senza scritte: <b>9,90€</b> lettera + diploma · <a href="#" data-open-pay>acquista su WhatsApp</a></p>
+        <div class="iab-note" id="iabNote">⚠️ <b>Sei nel browser di Facebook o Instagram</b>, dove i download spesso non partono. Per scaricare i PDF tocca <b>⋮</b> o <b>⋯</b> in alto e scegli <b>«Apri nel browser»</b> (Chrome o Safari). Lì reinserisci il codice: vale anche lì.</div>
+        <p class="help-line">Qualcosa non va? <a href="#" data-open-help>Guida</a> · <a href="#" data-open-help="report">Segnala un problema</a></p>
       </div>
     </div>
   </div>
@@ -375,7 +403,9 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
       <details><summary>Come la stampo?</summary><p>Su un foglio A4. Viene benissimo su carta avoriata o cartoncino da 160 g, ma va bene anche la carta normale. Puoi stamparla anche in copisteria. Consiglio: piegala in una busta, aggiungi un po' di brillantini e lasciala sotto l'albero o nella cassetta delle lettere.</p></details>
       <details><summary>Dove finiscono i dati del mio bambino?</summary><p>Da nessuna parte. La lettera viene generata direttamente sul tuo telefono o computer: noi non riceviamo e non salviamo nome, città né altri dati.</p></details>
       <details><summary>Va bene da telefono?</summary><p>Sì. Puoi creare e scaricare tutto dal telefono e poi stampare il PDF, oppure mandarlo a chi ha una stampante.</p></details>
-      <details><summary>E se qualcosa non va?</summary><p>Vedi la lettera completa prima di pagare, quindi sai esattamente cosa ricevi. Se hai un problema con il codice o con il download, scrivici e lo risolviamo subito.</p></details>
+      <details><summary>Ho cambiato telefono o browser: devo pagare di nuovo?</summary><p>No. Il codice resta tuo: apri il sito sul nuovo telefono o browser, premi «Scarica PDF senza scritte» e inserisci lo stesso codice.</p></details>
+      <details><summary>Dove trovo i PDF dopo averli scaricati?</summary><p>Su Android nell'app <b>File</b> (o «Download»), su iPhone nell'app <b>File › Download</b>, sul computer nella cartella <b>Download</b>. I file si chiamano «Lettera_Babbo_Natale_…» e «Diploma_Bimbo_Buono_…».</p></details>
+      <details><summary>E se qualcosa non va?</summary><p>Vedi la lettera completa prima di pagare, quindi sai esattamente cosa ricevi. Se hai un problema con il codice o con il download, <a href="#" data-open-help="report">segnalalo qui</a>: ti rispondiamo su WhatsApp e lo risolviamo subito.</p></details>
     </div>
   </div>
 </section>
@@ -384,6 +414,7 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
   <div class="wrap">
     <div class="logo" style="color:#fff">Lettera dal Polo Nord</div>
     <div>Babbo Natale vive al Polo Nord: noi gli diamo solo una mano con la posta. Progetto di un privato, vendita occasionale di contenuti digitali.</div>
+    <div class="foot-links"><a href="#" data-open-help>❓ Guida e aiuto</a><a href="#" data-open-help="report">⚠️ Segnala un problema</a><a href="#faq">Domande frequenti</a><a href="#" data-open-pay>Inserisci il codice</a></div>
     <div id="footContact"></div>
     <div class="small" style="color:#a9c2b1">Il contenuto digitale è disponibile subito dopo l'attivazione del codice: con l'utilizzo del codice il diritto di recesso non si applica (art. 59 Codice del Consumo). Nessun cookie, nessun tracciamento.</div>
   </div>
@@ -421,6 +452,59 @@ hr.sep{border:0;border-top:1px dashed var(--line);margin:20px 0}
     <div class="field"><label for="codeIn">Hai il codice? Inseriscilo qui</label>
       <div class="code-in"><input type="text" id="codeIn" placeholder="PN-XXXX-XXXX" maxlength="20"><button class="btn btn-red" type="button" id="btnCode" style="padding:12px 20px">Attiva</button></div>
       <div class="msg" id="codeMsg"></div>
+      <p class="small" style="margin:4px 0 0">Il codice non funziona o non l'hai ricevuto? <a href="#" data-open-help="report" data-type="Il codice non funziona">Segnala un problema</a></p>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="helpModal" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+  <div class="box">
+    <button class="x" type="button" data-close aria-label="Chiudi">×</button>
+    <h2 id="helpTitle" style="font-size:1.6rem;margin-right:40px">❓ Guida e aiuto</h2>
+    <p class="small" style="margin:4px 0 14px">Tutto quello che serve, in pochi passi.</p>
+    <div class="help-list">
+      <details open><summary>1. Come creo la lettera</summary><ol>
+        <li>Vai su <a href="#crea" data-close>Crea la tua lettera</a></li>
+        <li>Scrivi nome, età e città del bambino</li>
+        <li>Scegli 1 o 2 cose belle che ha fatto (o scrivile tu) e il regalo che desidera</li>
+        <li>Guarda l'anteprima: con «Altra versione del testo» cambi le frasi</li>
+      </ol></details>
+      <details><summary>2. Come acquisto</summary><ol>
+        <li>Premi <b>«Acquista su WhatsApp»</b>: si apre la chat con il messaggio già scritto</li>
+        <li>Ti rispondiamo con i dati per il <b>bonifico di 9,90€</b> (meglio istantaneo)</li>
+        <li>Appena vediamo il pagamento ti mandiamo il <b>codice</b> su WhatsApp</li>
+      </ol></details>
+      <details><summary>3. Come uso il codice</summary><ol>
+        <li>Premi <b>«Scarica PDF senza scritte»</b> (o <a href="#" data-open-pay>inseriscilo qui</a>)</li>
+        <li>Scrivi il codice (es. PN-AB12-CD34) e premi <b>Attiva</b></li>
+        <li>Premi di nuovo «Scarica PDF senza scritte»: arrivano lettera e diploma</li>
+      </ol><p>Il codice vale per tutti i tuoi bambini: cambi il nome e scarichi di nuovo. Su un altro telefono basta reinserirlo.</p></details>
+      <details><summary>4. Dove trovo i PDF</summary><ul>
+        <li><b>Android:</b> app «File» o «Download»</li>
+        <li><b>iPhone:</b> app «File» › Download (o l'icona ⬇️ di Safari)</li>
+        <li><b>Computer:</b> cartella Download</li>
+      </ul></details>
+      <details><summary>5. Come la stampo</summary><p>Su foglio A4, meglio carta avoriata o cartoncino da 160 g. Puoi mandare il PDF a una copisteria o a chi ha una stampante. Piegala in una busta con un po' di brillantini e lasciala sotto l'albero!</p></details>
+      <details><summary>Il download non parte</summary><ul>
+        <li>Se hai aperto il link da <b>Facebook o Instagram</b>, tocca ⋮ o ⋯ in alto e scegli «Apri nel browser», poi reinserisci il codice</li>
+        <li>Controlla di aver scritto il nome del bambino</li>
+        <li>Aspetta qualche secondo: i PDF si preparano sul tuo telefono</li>
+        <li>Se ancora non va, segnalacelo qui sotto</li>
+      </ul></details>
+    </div>
+    <div class="report" id="reportBox">
+      <h3>⚠️ Segnala un problema</h3>
+      <p class="small" style="margin:0">Ti rispondiamo su WhatsApp, di solito in pochi minuti (dalle 9 alle 22).</p>
+      <select id="repType" aria-label="Tipo di problema">
+        <option>Ho pagato ma non ho ricevuto il codice</option>
+        <option>Il codice non funziona</option>
+        <option>Il PDF non si scarica</option>
+        <option>C'è un errore nel testo della lettera</option>
+        <option>Ho una domanda</option>
+        <option>Altro</option>
+      </select>
+      <textarea id="repText" maxlength="500" placeholder="Raccontaci in breve cosa succede (facoltativo)"></textarea>
+      <a class="btn btn-green" id="btnReport" style="width:100%;margin-top:10px" target="_blank" rel="noopener">💬 Invia su WhatsApp</a>
     </div>
   </div>
 </div>
@@ -641,13 +725,45 @@ function openPay(){
   $("#payModal").classList.add("open");
 }
 function closePay(){$("#payModal").classList.remove("open");}
+function closeAll(){document.querySelectorAll(".modal.open").forEach(m=>m.classList.remove("open"));}
+
+/* ---------- help + report ---------- */
+function device(){
+  const u=navigator.userAgent;
+  const os=/iPhone|iPad|iPod/.test(u)?"iPhone/iPad":/Android/.test(u)?"Android":/Mac/.test(u)?"Mac":/Windows/.test(u)?"Windows":"altro";
+  const br=inApp()?"browser di Facebook/Instagram":/Edg\//.test(u)?"Edge":/SamsungBrowser/.test(u)?"Samsung Internet":/CriOS|Chrome\//.test(u)?"Chrome":/Firefox|FxiOS/.test(u)?"Firefox":/Safari/.test(u)?"Safari":"altro";
+  return os+", "+br;
+}
+function inApp(){return /FBAN|FBAV|FB_IAB|FBIOS|Instagram/i.test(navigator.userAgent);}
+function updateReport(){
+  const msg=["Ciao! 🎄 Ho bisogno di aiuto con la Lettera dal Polo Nord.",
+    "Problema: "+$("#repType").value,
+    clean($("#repText").value)?"Dettagli: "+$("#repText").value.trim():"",
+    "Ordine: "+orderId()+" · Codice attivo: "+(unlocked()?"sì":"no"),
+    "Dispositivo: "+device()].filter(Boolean).join("\n");
+  const b=$("#btnReport");
+  if(isSet(CONFIG.whatsapp)) b.href=waLink(msg); else b.href=CONFIG.email?`mailto:${CONFIG.email}?subject=${encodeURIComponent("Aiuto Lettera Polo Nord")}&body=${encodeURIComponent(msg)}`:"#";
+}
+function openHelp(section,type){
+  closeAll();
+  if(type) $("#repType").value=type;
+  updateReport();
+  $("#helpModal").classList.add("open");
+  const box=$("#helpModal .box");
+  if(section==="report") setTimeout(()=>{box.scrollTop=box.scrollHeight;},30); else box.scrollTop=0;
+}
+$("#repType").addEventListener("change",updateReport);
+$("#repText").addEventListener("input",updateReport);
+
 document.addEventListener("click",e=>{
-  if(e.target.closest("[data-open-pay]")){e.preventDefault();openPay();}
-  if(e.target.matches("[data-close]")||e.target.id==="payModal") closePay();
+  const h=e.target.closest("[data-open-help]");
+  if(h){e.preventDefault();openHelp(h.dataset.openHelp,h.dataset.type);return;}
+  if(e.target.closest("[data-open-pay]")){e.preventDefault();closeAll();openPay();}
+  if(e.target.closest("[data-close]")||e.target.classList.contains("modal")) closeAll();
   const c=e.target.closest("[data-copy]");
   if(c){const t=$("#"+c.dataset.copy).textContent.replace(c.dataset.copy==="pIban"?/\s/g:/$^/,"");navigator.clipboard.writeText(t).then(()=>{c.textContent="Copiato ✓";setTimeout(()=>c.textContent="Copia",1500);});}
 });
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closePay();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAll();});
 
 /* ---------- code check ---------- */
 const normCode=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,"");
@@ -730,7 +846,7 @@ async function download(){
     (await makePDF("diploma",d)).save(`Diploma_Bimbo_Buono_${safe}.pdf`);
     b.textContent="✓ Scaricati! Controlla i download";
     setTimeout(()=>{b.textContent=old;b.disabled=false;},3500);
-  }catch(err){console.error(err);alert("Qualcosa non ha funzionato con il download. Riprova o scrivici.");b.textContent=old;b.disabled=false;}
+  }catch(err){console.error(err);b.textContent=old;b.disabled=false;openHelp("report","Il PDF non si scarica");}
 }
 
 /* ---------- init ---------- */
@@ -739,6 +855,7 @@ async function download(){
   const days=Math.max(0,Math.ceil((xmas-now)/86400000)); $("#daysLeft").textContent=days;
   const c=[]; if(CONFIG.whatsapp && !/X/.test(CONFIG.whatsapp)) c.push(`WhatsApp: <a href="https://wa.me/${CONFIG.whatsapp}">scrivici</a>`); if(CONFIG.email) c.push(`Email: <a href="mailto:${CONFIG.email}">${CONFIG.email}</a>`);
   $("#footContact").innerHTML=c.join(" · ");
+  if(inApp()) $("#iabNote").style.display="block";
   wire();
   fontsReady().then(()=>{
     render();
